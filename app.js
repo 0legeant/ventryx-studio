@@ -1,10 +1,114 @@
-(function(){var d=document,h=d.documentElement;h.classList.add('js');
-var t=d.querySelector('.thread');function u(){var m=h.scrollHeight-h.clientHeight;if(t)t.style.setProperty('--p',(m>0?Math.min(100,h.scrollTop/m*100):0)+'%')}
-addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();
-var b=d.querySelector('.bubbles');if(b){for(var i=0;i<14;i++){var s=document.createElement('i');s.className='bubble';var z=10+Math.random()*46;s.style.cssText='left:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;animation-duration:'+(22+Math.random()*30)+'s;animation-delay:-'+Math.random()*40+'s;--dx:'+(Math.random()*80-40)+'px';b.appendChild(s)}}
-var r=[].slice.call(d.querySelectorAll('.reveal'));
-if(!('IntersectionObserver' in window)){r.forEach(function(x){x.classList.add('in')})}else{
-r.forEach(function(x){var p=x.parentElement,k=[].indexOf.call(p.children,x);x.style.setProperty('--d',Math.min(k,6)*.08+'s')});
-var o=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');o.unobserve(en.target)}})},{threshold:.12});r.forEach(function(x){o.observe(x)})}
-var ts=d.querySelector('.ts');if(ts){var s0=Date.now();setInterval(function(){var n=Math.floor((Date.now()-s0)/1000)+2724,p=function(v){return('0'+v).slice(-2)};ts.textContent='03:'+p(Math.floor(n/60)%60)+':'+p(n%60)},1000)}
+"use strict";
+
+// Le site applique l'idée du studio : il se souvient des univers visités.
+// Tout reste dans le navigateur du visiteur (localStorage), rien n'est envoyé.
+(() => {
+  const KEY = "ventryx-memory";
+  const names = {
+    survivor: "Survivor Club",
+    alamut: "L'Ordre d'Alamut",
+    vampire: "Vampire's Decree",
+    lawbreaker: "Lawbreaker",
+    museum: "Extraction Museum",
+    varya: "Dunes of Varya",
+    afrika: "Afrika",
+    cendre: "Frontières de Cendre"
+  };
+
+  const read = () => {
+    const clean = {};
+    try {
+      const data = JSON.parse(localStorage.getItem(KEY)) || {};
+      Object.keys(names).forEach((id) => {
+        if (Number.isInteger(data[id]) && data[id] > 0) clean[id] = data[id];
+      });
+    } catch { /* mémoire absente ou illisible */ }
+    return clean;
+  };
+
+  const times = (n) => (n === 1 ? "1 passage" : `${n} passages`);
+
+  // Page d'un jeu : on note le passage, et on le fait remarquer dès le deuxième.
+  const game = document.body.dataset.game;
+  if (names[game]) {
+    const memory = read();
+    memory[game] = (memory[game] || 0) + 1;
+    try { localStorage.setItem(KEY, JSON.stringify(memory)); } catch { /* stockage bloqué */ }
+    const line = document.querySelector("#remember");
+    if (line && memory[game] > 1) {
+      line.textContent = `Tu es déjà venu ici. C'est ton passage n° ${memory[game]}.`;
+      line.hidden = false;
+    }
+  }
+
+  // Accueil : ce que le site a retenu.
+  const panel = document.querySelector("#memory");
+  const render = () => {
+    const memory = read();
+    const ids = Object.keys(names).filter((id) => memory[id]);
+
+    document.querySelectorAll("[data-world]").forEach((card) => {
+      card.querySelector(".seen")?.remove();
+      if (!memory[card.dataset.world]) return;
+      const seen = document.createElement("span");
+      seen.className = "seen";
+      seen.textContent = "Tu es déjà passé par ici.";
+      card.querySelector(".text").append(seen);
+    });
+
+    if (!panel) return;
+    panel.querySelector("#memory-text").textContent = ids.length
+      ? "Voici les univers où tu es passé. Ils ne l'ont pas oublié."
+      : "Pour l'instant, on ne se connaît pas. Visite un univers, puis reviens ici.";
+    panel.querySelector("#memory-list").replaceChildren(...ids.map((id) => {
+      const item = document.createElement("li");
+      const name = document.createElement("span");
+      const count = document.createElement("span");
+      name.textContent = names[id];
+      count.textContent = times(memory[id]);
+      item.append(name, count);
+      return item;
+    }));
+    panel.querySelector("#forget").hidden = !ids.length;
+  };
+
+  panel?.querySelector("#forget").addEventListener("click", () => {
+    try { localStorage.removeItem(KEY); } catch { /* stockage bloqué */ }
+    render();
+  });
+  render();
+  // Le bouton « retour » du navigateur peut réafficher une page déjà chargée.
+  window.addEventListener("pageshow", (event) => { if (event.persisted) render(); });
+
+  // Survivor Club : horloge et changement de caméra de la vidéosurveillance.
+  const feed = document.querySelector(".cctv");
+  if (feed) {
+    const cams = ["CAM 03 · Couloir B", "CAM 04 · Sortie", "CAM 05 · Porte rouge"];
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const start = Date.now();
+    const two = (n) => String(n).padStart(2, "0");
+    let cam = 0;
+
+    setInterval(() => {
+      const s = 3 * 3600 + 45 * 60 + 24 + Math.floor((Date.now() - start) / 1000);
+      feed.querySelector(".clock").textContent =
+        `${two(Math.floor(s / 3600) % 24)}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`;
+    }, 1000);
+
+    setInterval(() => {
+      if (calm.matches || document.hidden) return;
+      cam = (cam + 1) % cams.length;
+      feed.classList.add("cut");
+      feed.dataset.cam = cam + 1;
+      feed.querySelector(".cam").textContent = cams[cam];
+      setTimeout(() => feed.classList.remove("cut"), 220);
+    }, 9000);
+  }
+
+  // Roadmap : l'année en cours se met en avant toute seule.
+  const now = document.querySelector(`[data-year="${new Date().getFullYear()}"]`);
+  if (now) {
+    now.classList.add("now");
+    now.setAttribute("aria-current", "date");
+  }
 })();

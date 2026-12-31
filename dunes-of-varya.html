@@ -1,29 +1,74 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Dunes of Varya · Ventryx Studio</title>
-<meta name="description" content="Dans le territoire désertique de Varya, inspiré du Sahara et du Sahel, tu es mercenaire, chef de clan ou commerçant au milieu de guerres de factions.">
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dunes of Varya · Ventryx Studio</title>
+<meta name="description" content="Dans le territoire désertique de Varya, tu es mercenaire, chef de clan ou commerçant au milieu de guerres de factions.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,900;1,900&family=Barlow:wght@400;500;600&family=Cinzel:wght@600;800&family=EB+Garamond:wght@400;500&family=Marcellus&family=Amiri:wght@400;700&family=Rozha+One&family=Work+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Manrope:wght@400;500;700&family=Special+Elite&family=Source+Serif+4:wght@400;600&family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Syncopate:wght@700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&family=Fraunces:wght@600&family=Manrope:wght@400;600&family=Syncopate:wght@700&family=Rozha+One&display=swap">
 <link rel="stylesheet" href="style.css">
-</head><body class="t-dunes-of-varya"><div class="thread" aria-hidden="true"><i></i><b></b></div><div class="bubbles" aria-hidden="true"></div><div class="atmo" aria-hidden="true"></div><header class="top"><div class="wrap"><a class="brand" href="index.html">Ventryx Studio</a><nav class="nav" aria-label="Navigation"><a href="index.html">Accueil</a><a href="index.html#jeux" aria-current="page">Jeux</a><a href="studio.html">Le studio</a><a href="studio.html#vendetta">Vendetta System</a><a href="studio.html#roadmap">Roadmap</a></nav></div></header>
-<main>
-<section class="wrap hero">
- <div><div class="row"><span class="pill cs">Coming soon</span><span class="st world">Concept validé</span></div>
- <p class="genre">Sandbox de survie tactique · Simulation de factions · Open world dynamique</p>
- <h1 class="title">Dunes of Varya</h1>
- <p class="pitch">Dans le territoire désertique de Varya, inspiré du Sahara et du Sahel, tu es mercenaire, chef de clan ou commerçant au milieu de guerres de factions.</p>
- <div class="btns"><a class="btn main" href="index.html#jeux">Tous les jeux</a><a class="btn" href="studio.html">Le studio</a></div></div>
- <aside class="panel"><span class="eyebrow lab">DA visée</span><q>Paysages sahariens, tempêtes de sable, cités fortifiées.</q><div class="fx" aria-hidden="true"><span class="r1"></span><span class="r2"></span><span class="core"></span></div></aside>
+<script defer src="app.js"></script>
+</head>
+<body class="t-varya" data-game="varya">
+<a class="skip" href="#content">Aller au contenu</a>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Ventryx Studio</a><nav aria-label="Navigation"><a href="index.html#jeux">Jeux</a><a href="studio.html#vendetta">Vendetta System</a><a href="studio.html">Le studio</a><a href="studio.html#roadmap">Roadmap</a></nav></div></header>
+
+<main id="content">
+<section class="cover"><img src="assets/varya.svg" alt=""><div class="wrap"><h1>Dunes of Varya</h1></div></section>
+
+<section class="wrap intro split">
+  <div class="stack">
+    <p class="lead">Dans le territoire désertique de Varya, inspiré du Sahara et du Sahel, tu es mercenaire, chef de clan ou commerçant au milieu de guerres de factions.</p>
+    <p>Le sable se déplace, les tempêtes effacent les traces, les alliances se brisent plus vite que les dunes ne changent de forme. La carte n'est jamais la même d'une partie à l'autre.</p>
+    <p class="remember" id="remember" hidden></p>
+  </div>
+  <dl class="facts">
+    <div><dt>Genre</dt><dd>Sandbox de survie tactique, simulation de factions, open world dynamique</dd></div>
+    <div><dt>Avancement</dt><dd>En exploration</dd></div>
+  </dl>
 </section>
-<section class="sec"><div class="wrap two">
- <div class="reveal"><span class="eyebrow label">Le concept</span><p class="lead">Varya est un territoire immense inspiré du Sahara, du Sahel et des côtes africaines. Le sable se déplace, les tempêtes effacent les traces, les alliances se brisent plus vite que les dunes ne changent de forme. La carte n&#x27;est jamais la même d&#x27;une partie à l&#x27;autre.</p></div>
- <div class="box reveal"><h3>Le joueur</h3><strong>Pas de héros unique</strong><p>Mercenaire, chef de clan, commerçant, éclaireur ou survivant indépendant. Ton identité vient de tes choix et de tes alliances.</p></div>
+
+<section class="section tint"><div class="wrap">
+  <h2>Un territoire immense, jamais immobile</h2>
+  <dl class="defs">
+    <div><dt>Villages d'oasis</dt><dd>Petites communautés autour des points d'eau. Commerce local, alliances fragiles.</dd></div>
+    <div><dt>Le Grand Désert</dt><dd>Tempêtes de sable, caravanes rares, embuscades fréquentes.</dd></div>
+    <div><dt>Villes fortifiées</dt><dd>Anciennes cités devenues centres de pouvoir : marchés noirs et espionnage.</dd></div>
+    <div><dt>Plaines du Sahel</dt><dd>Entre désert et savane. Ressources agricoles et factions en mouvement.</dd></div>
+  </dl>
 </div></section>
-<section class="sec"><div class="wrap"><span class="eyebrow label">Le monde</span><h2 class="h2">Où ça se passe</h2><div class="grid"><article class="card reveal"><h3>Villages d&#x27;oasis</h3><p>Petites communautés autour des points d&#x27;eau. Commerce local, alliances fragiles.</p></article><article class="card reveal"><h3>Le Grand Désert</h3><p>Tempêtes de sable, caravanes rares, embuscades fréquentes.</p></article><article class="card reveal"><h3>Villes fortifiées</h3><p>Anciennes cités devenues centres de pouvoir : marchés noirs et espionnage.</p></article><article class="card reveal"><h3>Plaines du Sahel</h3><p>Entre désert et savane. Ressources agricoles et factions en mouvement.</p></article></div></div></section>
-<section class="sec"><div class="wrap"><span class="eyebrow label">Mécaniques</span><h2 class="h2">Ce que tu feras</h2><p class="mech"><strong>En bref :</strong> météo dynamique (tempêtes de sable qui déplacent les chemins), chaleur et hydratation, caravanes commerciales, monde qui évolue même quand tu n&#x27;es pas là.</p><ul class="pillars"><li class="reveal"><div><b>Météo vivante</b><span>Tempêtes qui coupent la vue, routes qui disparaissent, chaleur qui épuise.</span></div></li><li class="reveal"><div><b>Factions</b><span>Tribu du Nord, Coalition des cités, clans nomades.</span></div></li><li class="reveal"><div><b>Commerce et caravanes</b><span>Transporter, protéger, intercepter.</span></div></li><li class="reveal"><div><b>Combat réaliste</b><span>Court, brutal, à haute tension.</span></div></li></ul></div></section>
-<section class="sec"><div class="wrap"><span class="eyebrow label">Direction artistique</span><h2 class="h2">Désert nocturne, mystique &amp; survie charnelle</h2>
- <p class="lead reveal" style="margin-top:22px;color:var(--mute)">Un soleil bas et aveuglant le jour, des crépuscules violets, des nuits profondes. Des particules de sable dans le vent, des mirages, des feux de camp qui découpent les tentes nomades et les cités fortifiées. Des cartes tactiques en constante réécriture et des contrastes de température permanents.</p>
- <div class="sw" role="list" aria-label="Palette"><div style="--w:34;background:#190e2c;color:#fff"><span>Nuit du désert</span><span>#190e2c</span></div><div style="--w:26;background:#2a1748;color:#fff"><span>Crépuscule</span><span>#2a1748</span></div><div style="--w:10;background:#fcebd2;color:#111"><span>Sable clair</span><span>#fcebd2</span></div><div style="--w:18;background:#f0883a;color:#111"><span>Braise</span><span>#f0883a</span></div><div style="--w:12;background:#ffcf6b;color:#111"><span>Soleil bas</span><span>#ffcf6b</span></div></div><p class="split">Nuit et crépuscule 60 % · sable 10 % · braise et soleil 30 %</p>
- <div class="spec-type"><div class="aa">Aa</div><div class="fn">Fraunces pour les titres<br>Manrope pour le texte</div></div><div class="chips"><span>Dunes</span><span>Crépuscule</span><span>Vent de sable</span><span>Feux de camp</span><span>Mirage</span></div></div></section>
-<section class="sec"><div class="wrap soon"><p class="big">Coming soon</p><p>Phase actuelle : R&amp;D et worldbuilding, sans engagement de production lourde. Ce concept fait partie de la réserve d&#x27;IP du studio.</p><p style="margin-top:14px">Pas de date annoncée : Dunes of Varya sort quand il est prêt.</p></div></section>
-<section class="sec"><div class="wrap adj"><a href="extraction-museum.html" style="--bg:#0c0d10;--bg2:#17191d;--fg:#efebe0;--mute:#8e8f8b;--a1:#ff3030;--a2:#c2a66a;--line:color-mix(in srgb,#efebe0 14%,transparent);--f-display:'Syncopate',system-ui,sans-serif;--f-body:'Instrument Sans',system-ui,sans-serif;--r:0;--bd:1px solid color-mix(in srgb,var(--a2) 55%,transparent);--tt:uppercase;--ls:.05em;--fw:700;--fs:normal"><span class="mono">← Jeu précédent</span><strong>Extraction Museum</strong></a><a href="afrika.html" style="--bg:#efdcb4;--bg2:#e2c78c;--fg:#1e1209;--mute:#5f4a2f;--a1:#b3411b;--a2:#0f4b33;--line:color-mix(in srgb,#1e1209 14%,transparent);--f-display:'Rozha One',system-ui,sans-serif;--f-body:'Work Sans',system-ui,sans-serif;--r:0;--bd:3px solid var(--fg);--tt:none;--ls:0;--fw:400;--fs:normal"><span class="mono">Jeu suivant →</span><strong>Afrika</strong></a></div></section>
-</main><footer class="foot"><div class="wrap"><p>Ventryx Studio, studio de jeux vidéo indépendant fondé par Adam, en France. Des jeux narratifs, des mondes vivants et une façon plus humaine de travailler.</p><p>© 2026 Ventryx Studio<br>Tous les jeux sont en conception.</p></div></footer><script src="app.js"></script></body></html>
+
+<section class="wrap section">
+  <div class="split">
+    <div class="stack"><h2>Le monde avance sans toi</h2><p class="lead">Chaleur, hydratation, caravanes et guerres de factions continuent d'évoluer même quand tu n'es pas là.</p></div>
+    <div class="player"><p>Tu joues</p><h3>Pas de héros unique</h3><p>Mercenaire, chef de clan, commerçant, éclaireur ou survivant indépendant. Ton identité vient de tes choix et de tes alliances.</p></div>
+  </div>
+  <dl class="defs">
+    <div><dt>Météo vivante</dt><dd>Tempêtes qui coupent la vue, routes qui disparaissent, chaleur qui épuise.</dd></div>
+    <div><dt>Factions</dt><dd>Tribu du Nord, Coalition des cités, clans nomades.</dd></div>
+    <div><dt>Commerce et caravanes</dt><dd>Transporter, protéger, intercepter.</dd></div>
+    <div><dt>Combat réaliste</dt><dd>Court, brutal, à haute tension.</dd></div>
+  </dl>
+</section>
+
+<section class="wrap section">
+  <div class="split even"><h2>Désert nocturne et mystique</h2>
+  <p>Un soleil bas et aveuglant le jour, des crépuscules violets, des nuits profondes. Des particules de sable dans le vent, des mirages, des feux de camp qui découpent les tentes nomades et les cités fortifiées. Des cartes tactiques en constante réécriture et des contrastes de température permanents.</p></div>
+  <ul class="palette">
+    <li style="--w:35;background:#190e2c">Nuit du désert</li><li style="--w:25;background:#2a1748">Crépuscule</li><li class="d" style="--w:10;background:#fcebd2">Sable clair</li><li class="d" style="--w:15;background:#f0883a">Braise</li><li class="d" style="--w:15;background:#ffcf6b">Soleil bas</li>
+  </ul>
+  <p class="art-note">Nuit et crépuscule à 60 %, braise et soleil à 30 %, sable à 10 %.</p>
+</section>
+
+<section class="wrap section">
+  <div class="split even"><h2>Où en est le jeu</h2>
+  <div class="stack"><p class="lead">L'univers est en cours d'écriture, sans production lancée.</p><p>Pas de date annoncée : Dunes of Varya sort quand il est prêt.</p></div></div>
+</section>
+
+<nav class="adjacent" aria-label="Autres jeux"><a class="t-museum" href="extraction-museum.html">Jeu précédent<span class="name">Extraction Museum</span></a><a class="t-afrika" href="afrika.html">Jeu suivant<span class="name">Afrika</span></a></nav>
+</main>
+<footer class="foot"><div class="wrap"><p>Ventryx Studio, studio de jeux vidéo indépendant fondé par Adam, en France. L'image de cette page est une illustration, pas une capture du jeu.</p><p>© 2026 Ventryx Studio<br><a href="mentions-legales.html">Mentions l&eacute;gales</a></p></div></footer>
+</body>
+</html>

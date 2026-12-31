@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#1d1036"/><stop offset=".35" stop-color="#74306a"/><stop offset=".62" stop-color="#f0883a"/></linearGradient><linearGradient id="a" x2="1" y2="1"><stop stop-color="#e58a47"/><stop offset="1" stop-color="#7a3152"/></linearGradient><linearGradient id="b" x2="1" y2="1"><stop stop-color="#a34551"/><stop offset="1" stop-color="#3e1a50"/></linearGradient><radialGradient id="g"><stop stop-color="#ffe08a" stop-opacity=".8"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/></radialGradient></defs>
+<path d="M0 0H1200V800H0z" fill="url(#s)"/><g fill="#fcebd2"><circle cx="140" cy="90" r="2"/><circle cx="290" cy="50" r="3"/><circle cx="430" cy="130" r="2"/><circle cx="560" cy="60" r="2"/><circle cx="980" cy="80" r="3"/><circle cx="1110" cy="150" r="2"/><circle cx="700" cy="110" r="2"/></g>
+<circle cx="790" cy="370" r="250" fill="url(#g)"/><circle cx="790" cy="370" r="92" fill="#ffe3a0"/>
+<path d="M150 440V372h26v-30h10v10h10v-10h10v30h60v-62q22-34 44 0v62h50v-20h10v10h10v-10h10v88z" fill="#6b2b52"/>
+<path d="M0 450Q180 400 380 440T760 430 1200 400V800H0z" fill="#c86a45"/><path d="M0 520Q250 410 520 500T1200 470V800H0z" fill="url(#a)"/><path d="M520 500Q700 540 830 660L520 800H200Q560 640 520 500z" fill="#6d2b4e" opacity=".55"/>
+<g fill="#241034"><path id="k" d="M620 478q4-20 18-16 8-20 20 0 18-4 20 8l8-20 12 2-2 8-8 2-6 26-6 4v26h-5v-24h-36v24h-5v-26z"/><use href="#k" x="110" y="6"/><use href="#k" x="220" y="4"/><path d="M596 480l6-12 6 12 4 38h-20z"/></g>
+<path d="M0 640Q300 500 640 620T1200 590V800H0z" fill="url(#b)"/><g fill="#1a0c2b"><path d="M150 640L235 545 330 640z"/><path d="M300 650L365 572 440 650z"/></g><path d="M235 545L218 640H252z" fill="#ffb25e"/><circle cx="480" cy="640" r="95" fill="url(#g)"/><path d="M466 650q-6-22 14-44 20 22 14 44z" fill="#ffcf6b"/>
+<g stroke="#fcebd2" stroke-width="2" opacity=".28" fill="none"><path d="M40 560Q300 500 560 555M640 580Q880 540 1160 570M80 700Q380 610 700 690"/></g>
+</svg>

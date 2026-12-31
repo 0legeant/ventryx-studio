@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#0b0d16"/><stop offset="1" stop-color="#3b3a4c"/></linearGradient><linearGradient id="c" x2="0" y2="1"><stop stop-color="#8c7a50"/><stop offset="1" stop-color="#f0d388"/></linearGradient><linearGradient id="k"><stop stop-color="#0000"/><stop offset=".5" stop-color="#0004"/><stop offset="1" stop-color="#0009"/></linearGradient>
+<pattern id="w" width="22" height="26" patternUnits="userSpaceOnUse"><path d="M5 5h7v10H5z" fill="#efc968" opacity=".35"/></pattern><filter id="b"><feGaussianBlur stdDeviation="14"/></filter></defs>
+<path d="M0 0H1200V800H0z" fill="url(#s)"/>
+<path id="v" d="M0 330H90V260H170V380H240V210H310V800H0zM880 800V240H960V320H1030V170H1110V360H1200V800z" fill="#12141f"/><path d="M0 330H90V260H170V380H240V210H310V800H0zM880 800V240H960V320H1030V170H1110V360H1200V800z" fill="url(#w)"/>
+<path d="M275 310L600 165 925 310z" fill="#6d6042"/><path d="M345 296L600 184 855 296z" fill="#2c2820"/>
+<g fill="none" stroke="#dcae3f" stroke-width="5"><path d="M600 205V282M555 224H645M540 254L555 224 570 254M630 254L645 224 660 254"/></g><path d="M537 254h36q-18 22-36 0zM627 254h36q-18 22-36 0z" fill="#dcae3f"/>
+<path d="M275 310H925V345H275z" fill="#a08b59"/><path d="M300 345H900V590H300z" fill="#181720"/>
+<g fill="url(#c)"><path d="M315 345h52v245h-52zM421 345h52v245h-52zM527 345h52v245h-52zM621 345h52v245h-52zM727 345h52v245h-52zM833 345h52v245h-52z"/></g><g fill="url(#k)"><path d="M315 345h52v245h-52zM421 345h52v245h-52zM527 345h52v245h-52zM621 345h52v245h-52zM727 345h52v245h-52zM833 345h52v245h-52z"/></g>
+<path d="M280 590H920V615H280z" fill="#b39a60"/><path d="M250 615H950V642H250z" fill="#8a784d"/><path d="M215 642H985V672H215z" fill="#64583c"/><path d="M175 672H1025V708H175z" fill="#423b2e"/><path d="M0 708H1200V800H0z" fill="#0a0b10"/>
+<g stroke="#ff3f5e" stroke-linecap="round"><path d="M1070 390V590M1048 430H1092M1048 550H1092" stroke-width="16" opacity=".5" filter="url(#b)"/><path d="M1070 390V590M1048 430H1092M1048 550H1092" stroke-width="6"/><path d="M130 440V560" stroke-width="16" opacity=".5" filter="url(#b)"/><path d="M130 440V560" stroke-width="6"/></g>
+<path d="M600 520a13 13 0 0 1 8 23c18 5 22 18 22 40l3 60h-13l-3 62h-13l-4-56-4 56h-13l-3-62h-13l3-60c0-22 4-35 22-40a13 13 0 0 1 8-23z" fill="#07080c"/><path d="M632 634h28v22h-28z" fill="#07080c"/>
+</svg>
